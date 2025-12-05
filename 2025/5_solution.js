@@ -5,7 +5,8 @@ class Cafeteria {
     constructor() {}
 
     async getSolution() {
-        let output = 0;
+        let partOneSolution = 0;
+        let partTwoSolution = 0;
 
         const [rawIDRanges, ingredients] = await this.processTextFile();
         const sortedIDRanges = this.sortIDRanges(rawIDRanges);
@@ -13,11 +14,15 @@ class Cafeteria {
 
         for (const ingredient of ingredients) {
             if (!this.isSpoiled(mergedIDRanges, ingredient)) {
-                output++;
+                partOneSolution++;
             }
         }
 
-        return output;
+        for (const [freshIDStart, freshIDEnd] of mergedIDRanges) {
+            partTwoSolution += (freshIDEnd - freshIDStart) + 1;
+        }
+
+        return [partOneSolution, partTwoSolution];
     }
 
     private
